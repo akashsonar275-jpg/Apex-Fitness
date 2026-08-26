@@ -1,0 +1,578 @@
+/* ==========================================================================
+   APEX FITNESS - Custom Stylesheet & Design System
+   Theme: Dark Charcoal / Pure Carbon with Fiery Neon Red & Blaze Orange
+   Features: Full Dark & Light Mode Theme Support with Persistent State
+   ========================================================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Outfit:wght@400;600;700;800;900&display=swap');
+
+:root {
+  --font-heading: 'Outfit', 'Montserrat', sans-serif;
+  --font-body: 'Plus Jakarta Sans', sans-serif;
+  
+  /* Primary Brand Colors */
+  --color-primary: #ff3b30;
+  --color-primary-hover: #ff2417;
+  --color-secondary: #ff7a00;
+  --color-accent-gradient: linear-gradient(135deg, #ff3b30 0%, #ff7a00 100%);
+  
+  /* Dark Mode Default Tokens */
+  --bg-main: #08090c;
+  --bg-surface: #0e1017;
+  --bg-card: rgba(18, 20, 28, 0.75);
+  --text-main: #f3f4f6;
+  --text-muted: #9ca3af;
+  --border-color: rgba(255, 255, 255, 0.08);
+}
+
+/* Light Mode Overrides */
+html.light {
+  color-scheme: light;
+  --bg-main: #f8fafc;
+  --bg-surface: #ffffff;
+  --bg-card: rgba(255, 255, 255, 0.9);
+  --text-main: #0f172a;
+  --text-muted: #64748b;
+  --border-color: rgba(0, 0, 0, 0.08);
+}
+
+/* Base resets & typography */
+html {
+  scroll-behavior: smooth;
+  color-scheme: dark;
+  background-color: var(--bg-main);
+  font-family: var(--font-body);
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+body {
+  background-color: var(--bg-main);
+  color: var(--text-main);
+  overflow-x: hidden;
+  position: relative;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+h1, h2, h3, h4, h5, h6, .font-heading {
+  font-family: var(--font-heading);
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: var(--bg-main);
+}
+::-webkit-scrollbar-thumb {
+  background: #334155;
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #ff3b30;
+}
+
+/* Text Gradient Utilities */
+.text-gradient-fire {
+  background: linear-gradient(135deg, #ff4538 0%, #ff8a00 50%, #ffb703 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.text-gradient-silver {
+  background: linear-gradient(180deg, #ffffff 0%, #a1a1aa 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* Glassmorphism Classes */
+.glass-card {
+  background: var(--bg-card);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid var(--border-color);
+  transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.glass-card:hover {
+  border-color: rgba(255, 59, 48, 0.4);
+  box-shadow: 0 10px 30px -10px rgba(255, 59, 48, 0.2);
+  transform: translateY(-4px);
+}
+
+.glass-nav {
+  background: rgba(8, 9, 12, 0.85);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.glass-nav.scrolled {
+  background: rgba(8, 9, 12, 0.95);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+  border-bottom-color: rgba(255, 59, 48, 0.2);
+}
+
+/* Light Mode Glass Nav */
+html.light .glass-nav {
+  background: rgba(255, 255, 255, 0.88);
+  border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+}
+
+html.light .glass-nav.scrolled {
+  background: rgba(255, 255, 255, 0.98);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.06);
+  border-bottom-color: rgba(255, 59, 48, 0.2);
+}
+
+html.light .glass-nav .nav-link {
+  color: #334155;
+}
+
+html.light .glass-nav .nav-link:hover,
+html.light .glass-nav .nav-link.active {
+  color: #ff3b30;
+}
+
+html.light .glass-nav a[href="tel:+919876543210"] {
+  color: #334155;
+}
+
+html.light .glass-nav a[href="tel:+919876543210"]:hover {
+  color: #ff3b30;
+}
+
+html.light .glass-nav #mobile-menu-btn {
+  background: #f1f5f9;
+  border-color: #cbd5e1;
+  color: #0f172a;
+}
+
+/* Button & Glow Effects */
+.btn-fire {
+  background: linear-gradient(135deg, #ff3b30 0%, #ff6b00 100%);
+  color: #ffffff;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  position: relative;
+  overflow: hidden;
+  z-index: 1;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 20px rgba(255, 59, 48, 0.35);
+}
+
+.btn-fire::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.25), transparent);
+  transition: left 0.6s ease;
+  z-index: -1;
+}
+
+.btn-fire:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 30px rgba(255, 59, 48, 0.55);
+}
+
+.btn-fire:hover::before {
+  left: 100%;
+}
+
+.btn-fire:active {
+  transform: translateY(1px);
+}
+
+.btn-outline-fire {
+  background: transparent;
+  color: inherit;
+  border: 1px solid rgba(255, 59, 48, 0.6);
+  font-weight: 600;
+  transition: all 0.3s ease;
+}
+
+.btn-outline-fire:hover {
+  background: rgba(255, 59, 48, 0.15);
+  border-color: #ff3b30;
+  color: #ff3b30;
+  box-shadow: 0 0 20px rgba(255, 59, 48, 0.25);
+  transform: translateY(-2px);
+}
+
+/* Theme Toggle Button Style */
+.theme-toggle-btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  color: #fbbf24;
+  cursor: pointer;
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.theme-toggle-btn:hover {
+  background: rgba(255, 255, 255, 0.15);
+  transform: scale(1.08) rotate(12deg);
+  border-color: #ff3b30;
+  box-shadow: 0 0 15px rgba(255, 59, 48, 0.3);
+}
+
+html.light .theme-toggle-btn {
+  background: #f1f5f9;
+  border: 1px solid #cbd5e1;
+  color: #475569;
+}
+
+html.light .theme-toggle-btn:hover {
+  background: #e2e8f0;
+  color: #ff3b30;
+  border-color: #ff3b30;
+  box-shadow: 0 0 15px rgba(255, 59, 48, 0.2);
+}
+
+/* Hero Radial Glow */
+.hero-glow {
+  position: absolute;
+  width: 600px;
+  height: 600px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 59, 48, 0.18) 0%, rgba(255, 122, 0, 0.05) 50%, transparent 70%);
+  filter: blur(60px);
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* Active Nav link underline */
+.nav-link {
+  position: relative;
+  transition: color 0.3s ease;
+}
+
+.nav-link::after {
+  content: '';
+  position: absolute;
+  bottom: -6px;
+  left: 0;
+  width: 0%;
+  height: 2px;
+  background: var(--color-accent-gradient);
+  border-radius: 2px;
+  transition: width 0.3s ease;
+}
+
+.nav-link:hover::after,
+.nav-link.active::after {
+  width: 100%;
+}
+
+.nav-link.active {
+  color: #ff4538;
+}
+
+/* Transformation Before / After Interactive Slider */
+.comparison-slider-container {
+  position: relative;
+  width: 100%;
+  height: 480px;
+  overflow: hidden;
+  border-radius: 1rem;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.comparison-slider-container img {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  pointer-events: none;
+}
+
+.comparison-slider-after {
+  position: absolute;
+  top: 0;
+  left: 0;
+  height: 100%;
+  width: 50%;
+  overflow: hidden;
+  z-index: 2;
+  border-right: 2px solid #ff3b30;
+  box-shadow: 4px 0 15px rgba(255, 59, 48, 0.5);
+}
+
+.comparison-slider-handle {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: #ff3b30;
+  border: 3px solid #ffffff;
+  color: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: ew-resize;
+  z-index: 10;
+  box-shadow: 0 0 20px rgba(255, 59, 48, 0.8);
+  transition: transform 0.15s ease, background 0.2s ease;
+}
+
+.comparison-slider-handle:hover,
+.comparison-slider-handle:active {
+  transform: translate(-50%, -50%) scale(1.15);
+  background: #ff5733;
+}
+
+/* BMI Speedometer / Meter Gauge */
+.bmi-gauge-svg {
+  filter: drop-shadow(0 4px 12px rgba(0, 0, 0, 0.3));
+}
+
+.bmi-needle {
+  transform-origin: 100px 100px;
+  transition: transform 1s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+/* Animations */
+@keyframes pulse-glow {
+  0%, 100% {
+    box-shadow: 0 0 15px rgba(255, 59, 48, 0.4);
+  }
+  50% {
+    box-shadow: 0 0 30px rgba(255, 59, 48, 0.7);
+  }
+}
+
+.animate-pulse-glow {
+  animation: pulse-glow 3s infinite ease-in-out;
+}
+
+@keyframes float-subtle {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-8px);
+  }
+}
+
+.animate-float {
+  animation: float-subtle 4s ease-in-out infinite;
+}
+
+/* Scroll reveal utility classes */
+.reveal-on-scroll {
+  opacity: 0;
+  transform: translateY(28px);
+  transition: opacity 0.7s cubic-bezier(0.16, 1, 0.3, 1), transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.reveal-on-scroll.revealed {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Back to top circle progress */
+.progress-ring__circle {
+  transition: stroke-dashoffset 0.15s linear;
+  transform: rotate(-90deg);
+  transform-origin: 50% 50%;
+}
+
+/* Custom form focus styling */
+.form-input-dark {
+  background: rgba(14, 16, 22, 0.85);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  color: #ffffff;
+  transition: all 0.25s ease;
+}
+
+.form-input-dark:focus {
+  outline: none;
+  border-color: #ff3b30;
+  box-shadow: 0 0 0 3px rgba(255, 59, 48, 0.25);
+  background: rgba(20, 23, 32, 0.95);
+}
+
+/* Modal Dialog Backdrop Blur */
+.modal-backdrop {
+  background: rgba(4, 5, 8, 0.85);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+/* Program Card Overlay */
+.program-card-overlay {
+  background: linear-gradient(180deg, rgba(8, 9, 12, 0.1) 0%, rgba(8, 9, 12, 0.95) 85%);
+}
+
+/* Gallery Hover Zoom */
+.gallery-item-img {
+  transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.gallery-item:hover .gallery-item-img {
+  transform: scale(1.08);
+}
+
+/* ==========================================================================
+   Comprehensive Light Mode Specific Theme Classes
+   ========================================================================== */
+html.light .bg-dark-950 {
+  background-color: #f8fafc;
+}
+
+html.light .bg-dark-900 {
+  background-color: #ffffff;
+}
+
+html.light .bg-dark-900\/60,
+html.light .bg-dark-900\/70,
+html.light .bg-dark-900\/80,
+html.light .bg-dark-900\/90 {
+  background-color: #f1f5f9;
+}
+
+html.light .bg-dark-850 {
+  background-color: #e2e8f0;
+}
+
+html.light .bg-dark-800,
+html.light .bg-dark-800\/80 {
+  background-color: #f1f5f9;
+}
+
+html.light .text-white {
+  color: #0f172a;
+}
+
+html.light .text-gray-100 {
+  color: #0f172a;
+}
+
+html.light .text-gray-200 {
+  color: #1e293b;
+}
+
+html.light .text-gray-300 {
+  color: #334155;
+}
+
+html.light .text-gray-400 {
+  color: #64748b;
+}
+
+html.light .border-white\/10,
+html.light .border-white\/5,
+html.light .border-white\/15,
+html.light .border-white\/20 {
+  border-color: rgba(0, 0, 0, 0.08);
+}
+
+html.light .form-input-dark {
+  background: #f8fafc;
+  border-color: #cbd5e1;
+  color: #0f172a;
+}
+
+html.light .form-input-dark:focus {
+  background: #ffffff;
+  border-color: #ff3b30;
+  box-shadow: 0 0 0 3px rgba(255, 59, 48, 0.2);
+}
+
+html.light #mobile-drawer {
+  background: #ffffff;
+  border-left-color: #e2e8f0;
+}
+
+html.light #mobile-drawer .text-gray-300 {
+  color: #334155;
+}
+
+html.light #mobile-drawer .text-gray-300:hover {
+  color: #ff3b30;
+}
+
+html.light #join-modal .bg-dark-900,
+html.light #program-modal .bg-dark-900,
+html.light #trainer-modal .bg-dark-900 {
+  background-color: #ffffff;
+  border-color: #e2e8f0;
+}
+
+html.light #back-to-top {
+  background: #ffffff;
+  border-color: #cbd5e1;
+  color: #ff3b30;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+}
+
+html.light .btn-fire {
+  color: #ffffff; /* Keep CTA text crisp white on glowing fiery button */
+}
+
+html.light footer {
+  background-color: #0b0d13;
+  color: #f8fafc;
+}
+
+html.light footer .text-white {
+  color: #ffffff !important;
+}
+
+html.light footer .text-gray-400 {
+  color: #94a3b8 !important;
+}
+
+/* Ensure Hero Text and Contrast Remain Spectacular */
+#home h1,
+#home h1 span {
+  color: #ffffff !important;
+}
+
+#home p {
+  color: #e2e8f0 !important;
+}
+
+/* Responsive adjustments */
+@media (max-width: 640px) {
+  .comparison-slider-container {
+    height: 360px;
+  }
+}
+
+/* Explicit Modal Display & Overlay Control */
+#join-modal,
+#program-modal,
+#trainer-modal,
+#lightbox-modal {
+  transition: opacity 0.25s ease;
+}
+
+#join-modal.hidden,
+#program-modal.hidden,
+#trainer-modal.hidden,
+#lightbox-modal.hidden {
+  display: none !important;
+}
+
+#lightbox-img {
+  max-width: 90vw;
+  max-height: 80vh;
+  object-fit: contain;
+}
+
